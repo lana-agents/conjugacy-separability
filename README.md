@@ -63,3 +63,19 @@ Run it locally with `bash .orchestra/validation.sh`.
 Work is tracked in taxis: [#14](https://taxis.lana.merten.dev/issues/14)
 
 License: Apache 2.0 (see LICENSE).
+
+## For agents: fast local builds
+
+`lake exe cache get` covers Mathlib only. After every successful build of `main`, CI publishes
+the build outputs of this repository as the public release `lake-cache-<key>`, where the key
+hashes `lake-manifest.json` and `lean-toolchain`. Run
+
+```bash
+scripts/fetch-lake-cache.sh
+```
+
+instead of `lake exe cache get`: it runs `lake exe cache get`, downloads and extracts the
+matching release with `curl` (no token; needs `xz`), and reports via `lake build --no-build`
+which modules are not up to date (normally only those changed on your branch; `lake build`
+rebuilds them). If your branch changed `lake-manifest.json` or `lean-toolchain`, the newest
+release is used with a warning. See the comment at the top of the script for options.

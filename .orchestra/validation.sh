@@ -11,7 +11,7 @@ if ! [ -z "$(git status --porcelain)" ]; then
 fi
 
 # Verify all .lean files are imported.
-lake exe mk_all --lib ConjugacySeparability --git --check || exit 1
+scripts/check_root_imports.sh ConjugacySeparability || exit 1
 
 # Fetch build cache
 lake exe cache get
